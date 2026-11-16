@@ -12,12 +12,18 @@ const checks = [
   [html.includes('class="skip-link"'), "skip link exists"],
   [css.includes("prefers-reduced-motion"), "reduced-motion styles exist"],
   [(data.match(/number: "0[1-5]"/g) || []).length === 5, "exactly five artifact records exist"],
-  [(data.match(/status: "Complete"/g) || []).length === 3, "three artifacts are currently complete"],
-  [data.includes('status: "In progress"'), "Artifact 4 is marked in progress"],
-  [(data.match(/status: "Idea"/g) || []).length === 1, "one placeholder idea remains"],
+  [(data.match(/status: "Complete"/g) || []).length === 4, "four artifacts are currently complete"],
   [
-    (data.match(/status: "Complete"[\s\S]*?url: "https:\/\/[^"]+"/g) || []).length === 3,
-    "every completed artifact links to its repository",
+    (() => {
+      const card = data.split('number: "05"')[1] ?? "";
+      return card.includes('status: "In progress"') && card.includes("BusinessOS");
+    })(),
+    "Artifact 5 (BusinessOS) is marked in progress",
+  ],
+  [(data.match(/status: "Idea"/g) || []).length === 0, "no placeholder ideas remain"],
+  [
+    (data.match(/status: "(?:Complete|In progress)"[\s\S]*?url: "https:\/\/[^"]+"/g) || []).length === 5,
+    "every started artifact links to its repository",
   ],
   [
     /title: "Spending Sorter"[\s\S]*?spending-sorter/.test(data),

@@ -77,16 +77,16 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "05",
-      status: "Idea",
+      status: "In progress",
       kind: "The moonshot",
-      title: "Horus, Fully Realized",
+      title: "BusinessOS",
       summary:
-        "An explainable financial co-pilot that routes everyday purchases toward the best card while keeping debt, utilization, and long-term financial health visible in every recommendation.",
-      tags: ["Fintech", "Decision systems", "Explainability"],
-      reflectionLabel: "What I want to learn",
+        "A web platform for owners of small appointment-based businesses (barbershops, salons, auto detailing, cleaning). It pairs everyday management (customers, services, appointments, sales, expenses and a dashboard) with growth tools: spotting customers who are overdue to return, simulating a price change before making it, running growth experiments, and keeping a log of business decisions. Every number comes from tested code, never from AI, and each business's data is kept private from every other with database row-level security. Status so far: the planning docs, app shell, sign-up and business setup are built and tested (23 unit and database tests and 18 browser tests passing). Customers, services, appointments, finances and the growth tools are next, for the December 7 demo. It is not deployed yet.",
+      tags: ["Next.js", "TypeScript", "Supabase", "Tailwind", "Vitest", "Playwright"],
+      reflectionLabel: "What I'm learning",
       reflection:
-        "I want to learn how to scope an ambitious system, connect many moving parts, and make high-stakes recommendations understandable rather than magical.",
-      url: "",
+        "So far the biggest lesson is how much planning pays off. Before building features I had Claude write a product spec, an architecture doc, a roadmap, a decision log and a CLAUDE.md with working rules, so every new session starts with the same facts. Writing tests early caught real problems: my first landing-page buttons were exposed to screen readers as buttons instead of links, and the database tests proved that one business cannot read or change another's data. I also learned to keep AI out of the math. The revenue, pricing and overdue-customer rules are plain functions with tests, and AI would only ever explain their results. The hard part ahead is scope, so if time runs short I will cut features, not correctness.",
+      url: "https://github.com/adouk04/businessos-moonshot",
     },
   ],
 };
