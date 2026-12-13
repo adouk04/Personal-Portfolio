@@ -11,8 +11,8 @@ const checks = [
   [html.includes('id="artifact-template"'), "artifact template exists"],
   [html.includes('class="skip-link"'), "skip link exists"],
   [css.includes("prefers-reduced-motion"), "reduced-motion styles exist"],
-  [(data.match(/number: "0[1-5]"/g) || []).length === 5, "exactly five artifact records exist"],
-  [(data.match(/status: "Complete"/g) || []).length === 4, "four artifacts are currently complete"],
+  [(data.match(/number: "0[1-8]"/g) || []).length === 8, "eight artifact records exist (five required, three extra)"],
+  [(data.match(/status: "Complete"/g) || []).length === 5, "five artifacts are currently complete"],
   [
     (() => {
       const card = data.split('number: "05"')[1] ?? "";
@@ -22,7 +22,7 @@ const checks = [
   ],
   [(data.match(/status: "Idea"/g) || []).length === 0, "no placeholder ideas remain"],
   [
-    (data.match(/status: "(?:Complete|In progress)"[\s\S]*?url: "https:\/\/[^"]+"/g) || []).length === 5,
+    (data.match(/status: "(?:Complete|In progress)"[\s\S]*?url: "https:\/\/[^"]+"/g) || []).length === 8,
     "every started artifact links to its repository",
   ],
   [
