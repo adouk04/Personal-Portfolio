@@ -94,6 +94,16 @@
       site.innerHTML = 'View website <span aria-hidden="true">↗</span>';
       link.after(site);
     }
+
+    // Optional button for a demo video, after the other buttons. Same look as "View website".
+    if (artifact.videoUrl) {
+      const video = link.cloneNode(false);
+      video.href = artifact.videoUrl;
+      video.classList.add("artifact-link-site");
+      video.innerHTML = 'Watch demo video <span aria-hidden="true">↗</span>';
+      const extras = link.parentElement.querySelectorAll(".artifact-link-site");
+      (extras.length ? extras[extras.length - 1] : link).after(video);
+    }
     list.append(fragment);
   });
 
